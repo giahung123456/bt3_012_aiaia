@@ -1,0 +1,24 @@
+[PROMPT 1: SINH CẤU TRÚC KIẾN TRÚC & SƠ ĐỒ LUỒNG MERMAID]
+Hãy đóng vai là một Senior Backend Developer có nhiều năm kinh nghiệm xây dựng hệ thống Core API và Ngân hàng số bằng Java Spring Boot. Dựa trên tài liệu SRS từ bài trước, tôi cần bạn thiết kế API Endpoint cho tính năng "Đăng ký mở tài khoản cơ bản" thuộc phân hệ eKYC của ABC Bank.
+- Input (Request Body): fullName, phone, email, citizenId (Số CCCD 12 số).
+- Output (Response Body): accountId, accountNumber, status (PENDING/ACTIVE).
+
+Trước khi viết code, hãy tạo một sơ đồ kiến trúc hệ thống dạng văn bản bằng mã Mermaid (Sử dụng kiến trúc sequenceDiagram hoặc flowchart) mô tả chi tiết luồng đi của dữ liệu từ Client (Mobile App) -> Controller -> Service -> Repository -> Database và ngược lại để tôi hình dung rõ ràng cấu trúc luồng.
+
+---
+
+[PROMPT 2: SINH MÃ NGUỒN CHI TIẾT THEO CHUẨN KIẾN TRÚC 3 LỚP]
+Tuyệt vời. Bây giờ hãy tiến hành viết mã nguồn Java Spring Boot chi tiết cho tính năng này. Yêu cầu mã nguồn phải tuân thủ nghiêm ngặt các tiêu chuẩn doanh nghiệp sau:
+1. Cấu trúc thiết kế 3 lớp phân tách rõ ràng bao gồm:
+   - DTO (EkycRequest, EkycResponse).
+   - Entity (Account với các trường dữ liệu tương ứng).
+   - Repository (AccountRepository kế thừa JpaRepository).
+   - Service (EkycService - Interface và EkycServiceImpl - Class triển khai logic).
+   - Controller (EkycController tiếp nhận REST API).
+2. Chất lượng mã nguồn cao:
+   - Sử dụng Data Validation của Spring Boot (@NotBlank, @Email, và sử dụng @Pattern với Regex để bắt buộc citizenId phải đúng 12 chữ số).
+   - Có đầy đủ mã JavaDoc giải thích cho từng Class/Method.
+   - Viết comment giải thích logic nghiệp vụ bằng Tiếng Việt trực tiếp trong code.
+   - Xử lý tạo số tài khoản tự động ngẫu nhiên bằng logic giả định trong Service.
+
+Hãy xuất mã nguồn thành một khối thống nhất, viết code sạch (clean code) và chuyên nghiệp.
